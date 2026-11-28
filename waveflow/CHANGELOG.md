@@ -3,6 +3,17 @@
 The app runs the WaveFlow Server image of the same version. What changed in
 the server is in its [release notes](https://github.com/InstaZDLL/waveflow-server/releases).
 
+## 2.4.0
+
+- WaveFlow Server
+  [2.4.0](https://github.com/InstaZDLL/waveflow-server/releases/tag/v2.4.0).
+- **The web player in Home Assistant's sidebar.** The app turns ingress on:
+  WaveFlow opens in the sidebar, through Home Assistant's own address. Port
+  4533 and the separate tab stay as they were.
+- **New options:** the music folder the setup screen makes the first library
+  of, Maloja's address and a Last.fm application for scrobbling, and the
+  trusted proxies in front of Home Assistant or the server.
+
 ## 2.3.0
 
 - WaveFlow Server

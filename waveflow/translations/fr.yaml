@@ -37,5 +37,32 @@ configuration:
   WAVEFLOW_PODCASTS:
     name: Podcasts
     description: Active les podcasts.
+  WAVEFLOW_MUSIC_DIR:
+    name: Dossier de musique
+    description: >-
+      Le dossier dont est faite la première bibliothèque, par exemple
+      /media/Music : l'écran d'installation l'enregistre et lance son
+      analyse. Lu une seule fois, à l'installation.
+  WAVEFLOW_SCROBBLE_MALOJA_URL:
+    name: Adresse Maloja
+    description: >-
+      Votre instance Maloja, pour y envoyer vos écoutes. Chaque compte colle
+      ensuite sa propre clé Maloja dans le lecteur web.
+  WAVEFLOW_SCROBBLE_LASTFM_API_KEY:
+    name: Clé API Last.fm (scrobbling)
+    description: >-
+      La clé API d'une application Last.fm à vous, pour le scrobbling. Il faut
+      aussi le secret ci-dessous et une URL publique en https ; la clé des
+      métadonnées n'en tient pas lieu.
+  WAVEFLOW_SCROBBLE_LASTFM_SECRET:
+    name: Secret Last.fm (scrobbling)
+    description: Le secret partagé de cette même application Last.fm.
+  WAVEFLOW_TRUSTED_PROXIES:
+    name: Proxies de confiance
+    description: >-
+      Le reverse proxy placé devant Home Assistant ou devant le serveur, sous
+      forme d'adresse ou de bloc comme 10.0.0.2, pour que chaque navigateur
+      derrière lui ait ses propres tentatives de connexion. Vide s'il n'y en
+      a pas.
 network:
   4533/tcp: Lecteur web et apps Subsonic

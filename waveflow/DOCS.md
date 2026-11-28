@@ -4,9 +4,9 @@ A self-hosted music server with a web player built in, and the OpenSubsonic API 
 
 ## First start
 
-1. In the app's **Configuration** tab, set **Setup token** to a value of your own, at least 16 characters. Save.
-2. Start the app, then **Open web UI**. The setup screen asks for that token and creates the administrator account.
-3. In the web player, go to **Settings → Administration → Libraries** and add a library at the folder where your music is, for example `/media/Music`. The first scan starts on its own.
+1. In the app's **Configuration** tab, set **Setup token** to a value of your own, at least 16 characters, and **Music folder** to the folder where your music is, for example `/media/Music`. Save.
+2. Start the app, then open **WaveFlow** in Home Assistant's sidebar, or **Open web UI** for its own tab. The setup screen asks for that token, creates the administrator account, and registers the music folder as its first library, whose scan starts on its own.
+3. Without a music folder, add a library afterwards under **Settings → Administration → Libraries** in the web player.
 
 The token is only used while no account exists. You can clear it afterwards.
 
@@ -15,6 +15,16 @@ The token is only used while no account exists. You can clear it afterwards.
 The app sees Home Assistant's `media` and `share` folders, read-only, at `/media` and `/share`. Put your music in either, through Samba, the Media browser or a network storage added under **Settings → System → Storage**, and point a library at it. The server never writes to these folders.
 
 Everything the server keeps (the database, its key, artwork, podcast episodes) lives in the app's own folder, which Home Assistant's backups include. The transcode cache is left out of backups, since it is rebuilt on demand.
+
+## In Home Assistant's sidebar
+
+The web player also opens as **WaveFlow** in Home Assistant's sidebar, through Home Assistant's own address, so it needs no port of its own from outside. You still sign in with your WaveFlow account. Three things are not offered there, and the player says so:
+
+- **Offline listening**, which needs the player's own address.
+- **Linking Last.fm**, which comes back to the server's **Public URL**: link it from the server's own tab. ListenBrainz and Maloja link in the panel.
+- **Making a share without a Public URL**: a share link is built from it, and without one it would point inside Home Assistant.
+
+If Home Assistant is itself behind a reverse proxy, name that proxy in **Trusted proxies**, so each browser behind it is counted on its own when signing in.
 
 ## Subsonic apps
 
@@ -38,12 +48,16 @@ Every option is optional. Each one is passed to the server as the environment va
 | `WAVEFLOW_METADATA_THEAUDIODB_KEY` | Your TheAudioDB key, for `theaudiodb` |
 | `WAVEFLOW_LYRICS_PROVIDERS` | `lrclib` fetches lyrics for files that have none |
 | `WAVEFLOW_PODCASTS` | `on` turns podcasts on |
+| `WAVEFLOW_MUSIC_DIR` | The folder the setup screen makes the first library of, such as `/media/Music` |
+| `WAVEFLOW_SCROBBLE_MALOJA_URL` | Your Maloja instance, to scrobble to it |
+| `WAVEFLOW_SCROBBLE_LASTFM_API_KEY` | A Last.fm application of your own, to scrobble to Last.fm (with an `https` Public URL) |
+| `WAVEFLOW_SCROBBLE_LASTFM_SECRET` | That application's shared secret |
+| `WAVEFLOW_TRUSTED_PROXIES` | The reverse proxy in front of Home Assistant or the server |
 
 Nothing leaves the server unless one of these turns it on. The [privacy guide](https://github.com/InstaZDLL/waveflow-server/blob/main/docs/guides/privacy.md) lists every outbound request.
 
 ## Known limits
 
-- **No sidebar panel yet.** The web player opens on port 4533 in its own tab. Showing it inside Home Assistant (ingress) needs the web player to work under a path prefix, which it does not do yet.
 - **amd64 and aarch64 only**, which covers Home Assistant Green, Yellow, a Raspberry Pi 4 or 5 on a 64-bit system, and x86 machines.
 
 ## Support
