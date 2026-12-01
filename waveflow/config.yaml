@@ -65,3 +65,18 @@ schema:
   WAVEFLOW_SCROBBLE_LASTFM_API_KEY: password?
   WAVEFLOW_SCROBBLE_LASTFM_SECRET: password?
   WAVEFLOW_TRUSTED_PROXIES: str?
+  # Signing in through an OpenID Connect provider (server 2.4.0, RFC-031), on
+  # the player's own address only: the panel cannot receive the provider's
+  # redirect. WAVEFLOW_OIDC_ONLY is left out on purpose, since in that mode
+  # the panel could sign nobody in.
+  WAVEFLOW_OIDC_ISSUER: url?
+  WAVEFLOW_OIDC_CLIENT_ID: str?
+  WAVEFLOW_OIDC_CLIENT_SECRET: password?
+  WAVEFLOW_OIDC_NAME: str?
+  WAVEFLOW_OIDC_TOKEN_AUTH_METHOD: list(client_secret_basic|client_secret_post)?
+  WAVEFLOW_OIDC_SCOPES: str?
+  WAVEFLOW_OIDC_USERNAME_CLAIM: str?
+  WAVEFLOW_OIDC_GROUPS_CLAIM: str?
+  WAVEFLOW_OIDC_ALLOWED_GROUPS: str?
+  WAVEFLOW_OIDC_ADMIN_GROUP: str?
+  WAVEFLOW_OIDC_AUTO_CREATE: list(on|off)?

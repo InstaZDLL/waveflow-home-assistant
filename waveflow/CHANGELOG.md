@@ -14,6 +14,12 @@ the server is in its [release notes](https://github.com/InstaZDLL/waveflow-serve
 - **New options:** the music folder the setup screen makes the first library
   of, Maloja's address and a Last.fm application for scrobbling, and the
   trusted proxies in front of Home Assistant or the server.
+- **Sign-in through an identity provider:** the server's OpenID Connect
+  options, from the player's own address with an `https` Public URL. The
+  provider-only mode is left out, since the panel could then let nobody in.
+- **The options in nine languages:** English, French, German, Spanish,
+  Italian, Japanese, Korean, and Simplified and Traditional Chinese, the
+  languages of the web player.
 
 ## 2.3.0
 

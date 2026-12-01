@@ -1,0 +1,127 @@
+configuration:
+  WAVEFLOW_SETUP_TOKEN:
+    name: Token de configuración
+    description: >-
+      El token de un solo uso que pide la pantalla de configuración mientras
+      no exista ninguna cuenta, de al menos 16 caracteres. Elígelo aquí y
+      luego crea el administrador en el reproductor web. Se ignora en cuanto
+      existe una cuenta.
+  WAVEFLOW_PUBLIC_URL:
+    name: URL pública
+    description: >-
+      La dirección con la que se llega al servidor, por ejemplo
+      https://musica.example.com detrás de un proxy inverso. Déjala vacía en
+      tu propia red.
+  WAVEFLOW_UPDATE_CHECK:
+    name: Búsqueda de actualizaciones
+    description: >-
+      Si el servidor puede preguntar a download.waveflow.app por versiones
+      nuevas. «ask» deja que decida el primer administrador. Home Assistant
+      avisa de las versiones nuevas de la app de todos modos.
+  WAVEFLOW_METADATA_PROVIDERS:
+    name: Fuentes de metadatos
+    description: >-
+      Separadas por comas, entre lastfm, deezer y theaudiodb: biografías,
+      retratos y banners de artistas. Desactivado si está vacío.
+  WAVEFLOW_METADATA_LASTFM_KEY:
+    name: Clave API de Last.fm
+    description: Tu propia clave de aplicación de Last.fm, necesaria para lastfm.
+  WAVEFLOW_METADATA_THEAUDIODB_KEY:
+    name: Clave API de TheAudioDB
+    description: Tu propia clave de TheAudioDB, necesaria para theaudiodb.
+  WAVEFLOW_LYRICS_PROVIDERS:
+    name: Fuentes de letras
+    description: >-
+      «lrclib» obtiene las letras de los archivos que no las llevan.
+      Desactivado si está vacío.
+  WAVEFLOW_PODCASTS:
+    name: Pódcasts
+    description: Activa los pódcasts.
+  WAVEFLOW_MUSIC_DIR:
+    name: Carpeta de música
+    description: >-
+      La carpeta con la que se crea la primera biblioteca, por ejemplo
+      /media/Music: la pantalla de configuración la registra e inicia su
+      escaneo. Se lee una sola vez, durante la configuración.
+  WAVEFLOW_SCROBBLE_MALOJA_URL:
+    name: Dirección de Maloja
+    description: >-
+      Tu instancia de Maloja, para hacer scrobbling en ella. Cada cuenta pega
+      después su propia clave de Maloja en el reproductor web.
+  WAVEFLOW_SCROBBLE_LASTFM_API_KEY:
+    name: Clave API de Last.fm (scrobbling)
+    description: >-
+      La clave API de una aplicación de Last.fm propia, para el scrobbling.
+      Necesita el secreto compartido de abajo y una URL pública con https; la
+      clave de metadatos no la sustituye.
+  WAVEFLOW_SCROBBLE_LASTFM_SECRET:
+    name: Secreto de Last.fm (scrobbling)
+    description: El secreto compartido de esa misma aplicación de Last.fm.
+  WAVEFLOW_TRUSTED_PROXIES:
+    name: Proxies de confianza
+    description: >-
+      El proxy inverso situado delante de Home Assistant o del servidor, como
+      dirección o bloque, por ejemplo 10.0.0.2, para que cada navegador
+      detrás de él tenga sus propios intentos de inicio de sesión. Déjalo
+      vacío si no hay ninguno.
+  WAVEFLOW_OIDC_ISSUER:
+    name: Emisor OIDC
+    description: >-
+      El emisor (issuer) de tu proveedor OpenID Connect, exactamente como lo
+      publica, por ejemplo https://auth.example.com/application/o/waveflow/.
+      Activa el inicio de sesión mediante el proveedor. Necesita una URL
+      pública con https o el servidor no arranca; registra en el proveedor
+      esa URL seguida de /login/oidc como dirección de redirección. Funciona
+      desde la dirección propia del reproductor, no desde el panel de la
+      barra lateral.
+  WAVEFLOW_OIDC_CLIENT_ID:
+    name: ID de cliente OIDC
+    description: El ID de cliente que el proveedor asignó a WaveFlow.
+  WAVEFLOW_OIDC_CLIENT_SECRET:
+    name: Secreto de cliente OIDC
+    description: El secreto de ese cliente.
+  WAVEFLOW_OIDC_NAME:
+    name: Nombre del botón OIDC
+    description: >-
+      El nombre del proveedor en el botón de inicio de sesión, por ejemplo
+      Authentik.
+  WAVEFLOW_OIDC_TOKEN_AUTH_METHOD:
+    name: Autenticación del cliente OIDC
+    description: >-
+      Cómo presenta el servidor el secreto de cliente, tal como está
+      registrado en el proveedor. client_secret_basic por defecto.
+  WAVEFLOW_OIDC_SCOPES:
+    name: Scopes OIDC
+    description: >-
+      Separados por espacios o comas. «openid profile» por defecto; añade
+      email o groups si tu proveedor solo envía esos claims cuando se le
+      piden.
+  WAVEFLOW_OIDC_USERNAME_CLAIM:
+    name: Claim del nombre de usuario OIDC
+    description: >-
+      El claim del que una cuenta nueva toma su nombre de usuario.
+      preferred_username por defecto.
+  WAVEFLOW_OIDC_GROUPS_CLAIM:
+    name: Claim de grupos OIDC
+    description: >-
+      El claim que enumera los grupos de una persona. groups por defecto.
+  WAVEFLOW_OIDC_ALLOWED_GROUPS:
+    name: Grupos OIDC permitidos
+    description: >-
+      Separados por comas. Si se indica, quien no pertenezca a ninguno de
+      estos grupos es rechazado en cada inicio de sesión mediante el
+      proveedor.
+  WAVEFLOW_OIDC_ADMIN_GROUP:
+    name: Grupo de administradores OIDC
+    description: >-
+      Si se indica, una cuenta vinculada es administradora exactamente cuando
+      pertenece a este grupo, comprobado en cada inicio de sesión mediante el
+      proveedor. El último administrador nunca pierde su rol.
+  WAVEFLOW_OIDC_AUTO_CREATE:
+    name: Creación de cuentas OIDC
+    description: >-
+      Si un primer inicio de sesión mediante el proveedor crea una cuenta.
+      «on» por defecto; «off» solo admite identidades ya vinculadas a una
+      cuenta.
+network:
+  4533/tcp: Reproductor web y apps Subsonic

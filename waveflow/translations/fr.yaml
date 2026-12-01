@@ -64,5 +64,62 @@ configuration:
       forme d'adresse ou de bloc comme 10.0.0.2, pour que chaque navigateur
       derrière lui ait ses propres tentatives de connexion. Vide s'il n'y en
       a pas.
+  WAVEFLOW_OIDC_ISSUER:
+    name: Émetteur OIDC
+    description: >-
+      L'émetteur (issuer) de votre fournisseur OpenID Connect, exactement tel
+      qu'il le publie, par exemple
+      https://auth.example.com/application/o/waveflow/. Active la connexion
+      par le fournisseur. Il faut une URL publique en https, sinon le serveur
+      ne démarre pas ; enregistrez chez le fournisseur cette URL suivie de
+      /login/oidc comme adresse de redirection. Fonctionne depuis l'adresse
+      propre du lecteur, pas depuis le panneau de la barre latérale.
+  WAVEFLOW_OIDC_CLIENT_ID:
+    name: ID client OIDC
+    description: L'identifiant client que le fournisseur a donné à WaveFlow.
+  WAVEFLOW_OIDC_CLIENT_SECRET:
+    name: Secret client OIDC
+    description: Le secret de ce client.
+  WAVEFLOW_OIDC_NAME:
+    name: Nom du bouton OIDC
+    description: >-
+      Le nom du fournisseur sur le bouton de connexion, par exemple Authentik.
+  WAVEFLOW_OIDC_TOKEN_AUTH_METHOD:
+    name: Authentification du client OIDC
+    description: >-
+      La façon dont le serveur présente le secret client, telle qu'elle est
+      enregistrée chez le fournisseur. client_secret_basic par défaut.
+  WAVEFLOW_OIDC_SCOPES:
+    name: Scopes OIDC
+    description: >-
+      Séparés par des espaces ou des virgules. « openid profile » par défaut ;
+      ajoutez email ou groups si votre fournisseur n'envoie ces claims que
+      sur demande.
+  WAVEFLOW_OIDC_USERNAME_CLAIM:
+    name: Claim du nom d'utilisateur OIDC
+    description: >-
+      Le claim dont un nouveau compte tire son nom d'utilisateur.
+      preferred_username par défaut.
+  WAVEFLOW_OIDC_GROUPS_CLAIM:
+    name: Claim des groupes OIDC
+    description: >-
+      Le claim qui liste les groupes d'une personne. groups par défaut.
+  WAVEFLOW_OIDC_ALLOWED_GROUPS:
+    name: Groupes OIDC autorisés
+    description: >-
+      Séparés par des virgules. S'il est renseigné, une personne qui n'est
+      dans aucun de ces groupes est refusée à chaque connexion par le
+      fournisseur.
+  WAVEFLOW_OIDC_ADMIN_GROUP:
+    name: Groupe administrateur OIDC
+    description: >-
+      S'il est renseigné, un compte lié est administrateur exactement quand
+      il appartient à ce groupe, vérifié à chaque connexion par le
+      fournisseur. Le dernier administrateur n'est jamais rétrogradé.
+  WAVEFLOW_OIDC_AUTO_CREATE:
+    name: Création de comptes OIDC
+    description: >-
+      Si une première connexion par le fournisseur crée un compte. « on » par
+      défaut ; « off » n'admet que les identités déjà liées à un compte.
 network:
   4533/tcp: Lecteur web et apps Subsonic
