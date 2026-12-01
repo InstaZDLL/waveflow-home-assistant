@@ -35,5 +35,82 @@ configuration:
   WAVEFLOW_PODCASTS:
     name: Podcasts
     description: Turns podcasts on.
+  WAVEFLOW_MUSIC_DIR:
+    name: Music folder
+    description: >-
+      The folder the first library is made of, for example /media/Music: the
+      setup screen registers it and starts its scan. Read once, at setup.
+  WAVEFLOW_SCROBBLE_MALOJA_URL:
+    name: Maloja address
+    description: >-
+      Your Maloja instance, for scrobbling to it. Each account then pastes its
+      own Maloja key in the web player.
+  WAVEFLOW_SCROBBLE_LASTFM_API_KEY:
+    name: Last.fm scrobbling API key
+    description: >-
+      The API key of a Last.fm application of your own, for scrobbling. Needs
+      the shared secret below and an https Public URL; the metadata key does
+      not stand in for it.
+  WAVEFLOW_SCROBBLE_LASTFM_SECRET:
+    name: Last.fm scrobbling secret
+    description: The shared secret of that same Last.fm application.
+  WAVEFLOW_TRUSTED_PROXIES:
+    name: Trusted proxies
+    description: >-
+      The reverse proxy in front of Home Assistant or of the server, as an
+      address or a block such as 10.0.0.2, so each browser behind it gets its
+      own sign-in attempts. Leave empty without one.
+  WAVEFLOW_OIDC_ISSUER:
+    name: OIDC issuer
+    description: >-
+      Your OpenID Connect provider's issuer, exactly as it publishes it, such
+      as https://auth.example.com/application/o/waveflow/. Turns sign-in
+      through the provider on. Needs an https Public URL, or the server does
+      not start; register that URL followed by /login/oidc as the redirect
+      address at the provider. Works from the player's own address, not from
+      the sidebar panel.
+  WAVEFLOW_OIDC_CLIENT_ID:
+    name: OIDC client ID
+    description: The client ID the provider gave WaveFlow.
+  WAVEFLOW_OIDC_CLIENT_SECRET:
+    name: OIDC client secret
+    description: That client's secret.
+  WAVEFLOW_OIDC_NAME:
+    name: OIDC button name
+    description: The provider's name on the sign-in button, such as Authentik.
+  WAVEFLOW_OIDC_TOKEN_AUTH_METHOD:
+    name: OIDC client authentication
+    description: >-
+      How the server presents the client secret, as registered at the
+      provider. client_secret_basic by default.
+  WAVEFLOW_OIDC_SCOPES:
+    name: OIDC scopes
+    description: >-
+      Separated by spaces or commas. "openid profile" by default; add email or
+      groups if your provider sends those claims only when asked.
+  WAVEFLOW_OIDC_USERNAME_CLAIM:
+    name: OIDC username claim
+    description: >-
+      The claim a new account takes its username from. preferred_username by
+      default.
+  WAVEFLOW_OIDC_GROUPS_CLAIM:
+    name: OIDC groups claim
+    description: The claim that lists a person's groups. groups by default.
+  WAVEFLOW_OIDC_ALLOWED_GROUPS:
+    name: OIDC allowed groups
+    description: >-
+      Comma-separated. When set, someone in none of these groups is refused
+      at each sign-in through the provider.
+  WAVEFLOW_OIDC_ADMIN_GROUP:
+    name: OIDC administrator group
+    description: >-
+      When set, a linked account is an administrator exactly when it belongs
+      to this group, checked at each sign-in through the provider. The last
+      administrator is never demoted.
+  WAVEFLOW_OIDC_AUTO_CREATE:
+    name: OIDC account creation
+    description: >-
+      Whether a first sign-in through the provider creates an account. "on"
+      by default; "off" admits only identities already linked to an account.
 network:
   4533/tcp: Web player and Subsonic apps

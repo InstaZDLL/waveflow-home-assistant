@@ -1,0 +1,106 @@
+configuration:
+  WAVEFLOW_SETUP_TOKEN:
+    name: 설정 토큰
+    description: >-
+      아직 계정이 없을 때 설정 화면이 요구하는 일회용 토큰으로, 16자 이상이어야 합니다. 여기서 정한 뒤 웹 플레이어에서
+      관리자를 만드세요. 계정이 생기면 무시됩니다.
+  WAVEFLOW_PUBLIC_URL:
+    name: 공개 URL
+    description: >-
+      서버에 접속하는 주소입니다. 예: 리버스 프록시 뒤의 https://music.example.com. 내 네트워크에서만
+      쓴다면 비워 두세요.
+  WAVEFLOW_UPDATE_CHECK:
+    name: 업데이트 확인
+    description: >-
+      서버가 download.waveflow.app에 새 버전을 물어봐도 되는지 정합니다. "ask"는 첫 관리자가 결정하게
+      합니다. 앱 자체의 새 버전은 어느 쪽이든 Home Assistant가 알려 줍니다.
+  WAVEFLOW_METADATA_PROVIDERS:
+    name: 메타데이터 제공자
+    description: >-
+      lastfm, deezer, theaudiodb 중에서 쉼표로 구분해 지정합니다: 아티스트 소개, 사진, 배너. 비어 있으면
+      꺼집니다.
+  WAVEFLOW_METADATA_LASTFM_KEY:
+    name: Last.fm API 키
+    description: lastfm에 필요한 본인의 Last.fm 애플리케이션 키.
+  WAVEFLOW_METADATA_THEAUDIODB_KEY:
+    name: TheAudioDB API 키
+    description: theaudiodb에 필요한 본인의 TheAudioDB 키.
+  WAVEFLOW_LYRICS_PROVIDERS:
+    name: 가사 제공자
+    description: >-
+      "lrclib"은 가사가 없는 파일의 가사를 가져옵니다. 비어 있으면 꺼집니다.
+  WAVEFLOW_PODCASTS:
+    name: 팟캐스트
+    description: 팟캐스트를 켭니다.
+  WAVEFLOW_MUSIC_DIR:
+    name: 음악 폴더
+    description: >-
+      첫 번째 라이브러리가 될 폴더입니다(예: /media/Music). 설정 화면이 이 폴더를 등록하고 스캔을 시작합니다.
+      설정할 때 한 번만 읽습니다.
+  WAVEFLOW_SCROBBLE_MALOJA_URL:
+    name: Maloja 주소
+    description: >-
+      스크로블할 Maloja 인스턴스입니다. 각 계정은 웹 플레이어에서 자신의 Maloja 키를 붙여 넣습니다.
+  WAVEFLOW_SCROBBLE_LASTFM_API_KEY:
+    name: Last.fm API 키 (스크로블)
+    description: >-
+      스크로블에 쓸 본인 Last.fm 애플리케이션의 API 키입니다. 아래의 공유 비밀과 https 공개 URL이
+      필요하며, 메타데이터 키로는 대신할 수 없습니다.
+  WAVEFLOW_SCROBBLE_LASTFM_SECRET:
+    name: Last.fm 비밀 (스크로블)
+    description: 같은 Last.fm 애플리케이션의 공유 비밀.
+  WAVEFLOW_TRUSTED_PROXIES:
+    name: 신뢰하는 프록시
+    description: >-
+      Home Assistant나 서버 앞에 있는 리버스 프록시의 주소 또는 대역(예: 10.0.0.2)입니다. 그 뒤의 각
+      브라우저가 로그인 시도 횟수를 따로 갖게 됩니다. 프록시가 없으면 비워 두세요.
+  WAVEFLOW_OIDC_ISSUER:
+    name: OIDC 발급자 (issuer)
+    description: >-
+      OpenID Connect 제공자가 공개한 issuer를 그대로 정확히 입력합니다(예:
+      https://auth.example.com/application/o/waveflow/). 제공자를 통한 로그인이 켜집니다.
+      https 공개 URL이 필요하며, 없으면 서버가 시작되지 않습니다. 제공자에는 그 URL 뒤에 /login/oidc를 붙인
+      주소를 리디렉션 주소로 등록하세요. 플레이어 자체 주소에서 동작하며, 사이드바 패널에서는 동작하지 않습니다.
+  WAVEFLOW_OIDC_CLIENT_ID:
+    name: OIDC 클라이언트 ID
+    description: 제공자가 WaveFlow에 발급한 클라이언트 ID.
+  WAVEFLOW_OIDC_CLIENT_SECRET:
+    name: OIDC 클라이언트 비밀
+    description: 그 클라이언트의 비밀.
+  WAVEFLOW_OIDC_NAME:
+    name: OIDC 버튼 이름
+    description: >-
+      로그인 버튼에 표시할 제공자 이름(예: Authentik).
+  WAVEFLOW_OIDC_TOKEN_AUTH_METHOD:
+    name: OIDC 클라이언트 인증 방식
+    description: >-
+      서버가 클라이언트 비밀을 제시하는 방식으로, 제공자에 등록한 것과 같아야 합니다. 기본값은
+      client_secret_basic입니다.
+  WAVEFLOW_OIDC_SCOPES:
+    name: OIDC 스코프
+    description: >-
+      공백이나 쉼표로 구분합니다. 기본값은 "openid profile"입니다. 제공자가 요청할 때만 보내는 클레임이 있다면
+      email이나 groups를 추가하세요.
+  WAVEFLOW_OIDC_USERNAME_CLAIM:
+    name: OIDC 사용자 이름 클레임
+    description: >-
+      새 계정의 사용자 이름을 가져올 클레임입니다. 기본값은 preferred_username입니다.
+  WAVEFLOW_OIDC_GROUPS_CLAIM:
+    name: OIDC 그룹 클레임
+    description: 사용자의 그룹을 나열하는 클레임입니다. 기본값은 groups입니다.
+  WAVEFLOW_OIDC_ALLOWED_GROUPS:
+    name: 허용할 OIDC 그룹
+    description: >-
+      쉼표로 구분합니다. 설정하면 제공자를 통해 로그인할 때마다 이 그룹 중 어디에도 속하지 않은 사람은 거부됩니다.
+  WAVEFLOW_OIDC_ADMIN_GROUP:
+    name: OIDC 관리자 그룹
+    description: >-
+      설정하면 연결된 계정은 이 그룹에 속할 때에만 관리자가 되며, 제공자를 통해 로그인할 때마다 확인합니다. 마지막
+      관리자는 절대 강등되지 않습니다.
+  WAVEFLOW_OIDC_AUTO_CREATE:
+    name: OIDC 계정 생성
+    description: >-
+      제공자를 통한 첫 로그인 때 계정을 만들지 정합니다. 기본값은 "on"이며, "off"이면 이미 계정에 연결된 ID만
+      들어올 수 있습니다.
+network:
+  4533/tcp: 웹 플레이어와 Subsonic 앱

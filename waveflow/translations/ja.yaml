@@ -1,0 +1,100 @@
+configuration:
+  WAVEFLOW_SETUP_TOKEN:
+    name: セットアップトークン
+    description: >-
+      アカウントがまだ存在しない間、セットアップ画面が求めるワンタイムトークンです（16 文字以上）。ここで決めてから、Web
+      プレーヤーで管理者を作成してください。アカウントが作成された後は無視されます。
+  WAVEFLOW_PUBLIC_URL:
+    name: 公開 URL
+    description: >-
+      サーバーにアクセスするアドレスです。例: リバースプロキシの背後にある
+      https://music.example.com。自宅ネットワーク内で使う場合は空欄のままにします。
+  WAVEFLOW_UPDATE_CHECK:
+    name: 更新の確認
+    description: >-
+      サーバーが download.waveflow.app に新しいバージョンを問い合わせてよいかどうか。「ask」は最初の管理者に判断を任せます。アプリ自体の新しいバージョンは、いずれにしても
+      Home Assistant が知らせます。
+  WAVEFLOW_METADATA_PROVIDERS:
+    name: メタデータの取得元
+    description: >-
+      lastfm、deezer、theaudiodb からカンマ区切りで指定: アーティストの経歴、ポートレート、バナー。空欄ならオフです。
+  WAVEFLOW_METADATA_LASTFM_KEY:
+    name: Last.fm API キー
+    description: lastfm に必要な、ご自身の Last.fm アプリケーションキー。
+  WAVEFLOW_METADATA_THEAUDIODB_KEY:
+    name: TheAudioDB API キー
+    description: theaudiodb に必要な、ご自身の TheAudioDB キー。
+  WAVEFLOW_LYRICS_PROVIDERS:
+    name: 歌詞の取得元
+    description: >-
+      「lrclib」は歌詞を含まないファイルの歌詞を取得します。空欄ならオフです。
+  WAVEFLOW_PODCASTS:
+    name: ポッドキャスト
+    description: ポッドキャストを有効にします。
+  WAVEFLOW_MUSIC_DIR:
+    name: 音楽フォルダー
+    description: >-
+      最初のライブラリになるフォルダーです（例: /media/Music）。セットアップ画面がこれを登録し、スキャンを開始します。読み込まれるのはセットアップ時の一度だけです。
+  WAVEFLOW_SCROBBLE_MALOJA_URL:
+    name: Maloja のアドレス
+    description: >-
+      スクロブル先の Maloja インスタンス。各アカウントは Web プレーヤーで自分の Maloja キーを貼り付けます。
+  WAVEFLOW_SCROBBLE_LASTFM_API_KEY:
+    name: Last.fm API キー（スクロブル）
+    description: >-
+      スクロブル用の、ご自身の Last.fm アプリケーションの API キー。下の共有シークレットと https
+      の公開 URL が必要です。メタデータ用のキーでは代用できません。
+  WAVEFLOW_SCROBBLE_LASTFM_SECRET:
+    name: Last.fm シークレット（スクロブル）
+    description: 同じ Last.fm アプリケーションの共有シークレット。
+  WAVEFLOW_TRUSTED_PROXIES:
+    name: 信頼するプロキシ
+    description: >-
+      Home Assistant またはサーバーの前に置いたリバースプロキシのアドレスまたはアドレス範囲（例: 10.0.0.2）。その背後にある各ブラウザーにサインイン試行回数が個別に割り当てられます。プロキシがなければ空欄のままにします。
+  WAVEFLOW_OIDC_ISSUER:
+    name: OIDC 発行者 (issuer)
+    description: >-
+      OpenID Connect プロバイダーの issuer を、プロバイダーが公開しているとおり正確に指定します（例:
+      https://auth.example.com/application/o/waveflow/）。プロバイダー経由のサインインが有効になります。https
+      の公開 URL が必要で、ない場合はサーバーが起動しません。プロバイダーには、その URL の後ろに /login/oidc
+      を付けたものをリダイレクト先として登録してください。プレーヤー自身のアドレスから利用でき、サイドバーのパネルからは利用できません。
+  WAVEFLOW_OIDC_CLIENT_ID:
+    name: OIDC クライアント ID
+    description: プロバイダーが WaveFlow に発行したクライアント ID。
+  WAVEFLOW_OIDC_CLIENT_SECRET:
+    name: OIDC クライアントシークレット
+    description: そのクライアントのシークレット。
+  WAVEFLOW_OIDC_NAME:
+    name: OIDC ボタンの名前
+    description: サインインボタンに表示するプロバイダー名（例：Authentik）。
+  WAVEFLOW_OIDC_TOKEN_AUTH_METHOD:
+    name: OIDC クライアント認証方式
+    description: >-
+      サーバーがクライアントシークレットを提示する方法。プロバイダーに登録したものと同じにします。既定値は client_secret_basic です。
+  WAVEFLOW_OIDC_SCOPES:
+    name: OIDC スコープ
+    description: >-
+      スペースまたはカンマ区切り。既定値は「openid profile」です。プロバイダーが要求された場合にのみ送るクレームがあれば、email
+      や groups を追加してください。
+  WAVEFLOW_OIDC_USERNAME_CLAIM:
+    name: OIDC ユーザー名クレーム
+    description: >-
+      新しいアカウントのユーザー名に使うクレーム。既定値は preferred_username です。
+  WAVEFLOW_OIDC_GROUPS_CLAIM:
+    name: OIDC グループクレーム
+    description: ユーザーのグループを列挙するクレーム。既定値は groups です。
+  WAVEFLOW_OIDC_ALLOWED_GROUPS:
+    name: 許可する OIDC グループ
+    description: >-
+      カンマ区切り。設定すると、プロバイダー経由でサインインするたびに、どのグループにも属さない人は拒否されます。
+  WAVEFLOW_OIDC_ADMIN_GROUP:
+    name: OIDC 管理者グループ
+    description: >-
+      設定すると、リンク済みのアカウントはこのグループに属している場合に限り管理者になります。プロバイダー経由でサインインするたびに確認されます。最後の管理者が降格されることはありません。
+  WAVEFLOW_OIDC_AUTO_CREATE:
+    name: OIDC アカウントの作成
+    description: >-
+      プロバイダー経由の初回サインインでアカウントを作成するかどうか。既定値は「on」です。「off」にすると、既にアカウントにリンクされた ID
+      だけが入れます。
+network:
+  4533/tcp: Web プレーヤーと Subsonic アプリ

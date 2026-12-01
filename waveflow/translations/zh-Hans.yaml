@@ -1,0 +1,94 @@
+configuration:
+  WAVEFLOW_SETUP_TOKEN:
+    name: 设置令牌
+    description: >-
+      尚无任何账户时，设置页面要求输入的一次性令牌，至少 16 个字符。在此设定后，再到网页播放器中创建管理员。一旦存在账户即被忽略。
+  WAVEFLOW_PUBLIC_URL:
+    name: 公开地址
+    description: >-
+      访问服务器所用的地址，例如位于反向代理之后的 https://music.example.com。在自己的局域网中使用时请留空。
+  WAVEFLOW_UPDATE_CHECK:
+    name: 检查更新
+    description: >-
+      是否允许服务器向 download.waveflow.app 查询新版本。“ask”由第一位管理员决定。无论如何，Home
+      Assistant 都会提示应用本身的新版本。
+  WAVEFLOW_METADATA_PROVIDERS:
+    name: 元数据来源
+    description: >-
+      以逗号分隔，可选 lastfm、deezer 和 theaudiodb：艺人简介、头像和横幅。留空即关闭。
+  WAVEFLOW_METADATA_LASTFM_KEY:
+    name: Last.fm API 密钥
+    description: 你自己的 Last.fm 应用密钥，使用 lastfm 时需要。
+  WAVEFLOW_METADATA_THEAUDIODB_KEY:
+    name: TheAudioDB API 密钥
+    description: 你自己的 TheAudioDB 密钥，使用 theaudiodb 时需要。
+  WAVEFLOW_LYRICS_PROVIDERS:
+    name: 歌词来源
+    description: >-
+      “lrclib”为不带歌词的文件获取歌词。留空即关闭。
+  WAVEFLOW_PODCASTS:
+    name: 播客
+    description: 开启播客。
+  WAVEFLOW_MUSIC_DIR:
+    name: 音乐文件夹
+    description: >-
+      用来建立第一个音乐库的文件夹，例如 /media/Music：设置页面会登记它并开始扫描。只在设置时读取一次。
+  WAVEFLOW_SCROBBLE_MALOJA_URL:
+    name: Maloja 地址
+    description: >-
+      你的 Maloja 实例，用于向其记录收听。之后每个账户在网页播放器中粘贴自己的 Maloja 密钥。
+  WAVEFLOW_SCROBBLE_LASTFM_API_KEY:
+    name: Last.fm API 密钥（记录收听）
+    description: >-
+      你自己的 Last.fm 应用的 API 密钥，用于记录收听。还需要下方的共享密钥和 https 公开地址；元数据密钥不能代替它。
+  WAVEFLOW_SCROBBLE_LASTFM_SECRET:
+    name: Last.fm 共享密钥（记录收听）
+    description: 同一个 Last.fm 应用的共享密钥。
+  WAVEFLOW_TRUSTED_PROXIES:
+    name: 受信任的代理
+    description: >-
+      位于 Home Assistant 或服务器前面的反向代理，填写地址或网段，例如
+      10.0.0.2，使其后的每个浏览器拥有各自的登录尝试次数。没有代理时请留空。
+  WAVEFLOW_OIDC_ISSUER:
+    name: OIDC 签发者（issuer）
+    description: >-
+      你的 OpenID Connect 提供方的 issuer，须与其公布的完全一致，例如
+      https://auth.example.com/application/o/waveflow/。填写后即开启通过提供方登录。需要 https
+      公开地址，否则服务器无法启动；请在提供方处将该地址加上 /login/oidc 登记为重定向地址。仅可在播放器自己的地址上使用，侧边栏面板中不可用。
+  WAVEFLOW_OIDC_CLIENT_ID:
+    name: OIDC 客户端 ID
+    description: 提供方分配给 WaveFlow 的客户端 ID。
+  WAVEFLOW_OIDC_CLIENT_SECRET:
+    name: OIDC 客户端密钥
+    description: 该客户端的密钥。
+  WAVEFLOW_OIDC_NAME:
+    name: OIDC 按钮名称
+    description: 登录按钮上显示的提供方名称，例如 Authentik。
+  WAVEFLOW_OIDC_TOKEN_AUTH_METHOD:
+    name: OIDC 客户端认证方式
+    description: >-
+      服务器出示客户端密钥的方式，须与提供方处登记的一致。默认为 client_secret_basic。
+  WAVEFLOW_OIDC_SCOPES:
+    name: OIDC 作用域
+    description: >-
+      以空格或逗号分隔。默认为“openid profile”；如果提供方只在被请求时才发送相应声明，请加上 email 或 groups。
+  WAVEFLOW_OIDC_USERNAME_CLAIM:
+    name: OIDC 用户名声明
+    description: 新账户从中取得用户名的声明。默认为 preferred_username。
+  WAVEFLOW_OIDC_GROUPS_CLAIM:
+    name: OIDC 群组声明
+    description: 列出用户所属群组的声明。默认为 groups。
+  WAVEFLOW_OIDC_ALLOWED_GROUPS:
+    name: 允许的 OIDC 群组
+    description: >-
+      以逗号分隔。设置后，每次通过提供方登录时，不属于其中任何群组的人都会被拒绝。
+  WAVEFLOW_OIDC_ADMIN_GROUP:
+    name: OIDC 管理员群组
+    description: >-
+      设置后，已关联的账户仅在属于该群组时才是管理员，每次通过提供方登录时检查。最后一位管理员永远不会被降级。
+  WAVEFLOW_OIDC_AUTO_CREATE:
+    name: OIDC 账户创建
+    description: >-
+      首次通过提供方登录时是否创建账户。默认为“on”；设为“off”时只允许已关联到账户的身份登录。
+network:
+  4533/tcp: 网页播放器和 Subsonic 应用

@@ -8,7 +8,7 @@
 # The image starts as root, hands /data (this app's private folder) to its
 # account, uid 4533, and runs the server as that account (server 2.2.2, #445).
 name: WaveFlow Server
-version: "2.3.0"
+version: "2.4.0"
 slug: waveflow
 description: Self-hosted music server with a web player and the OpenSubsonic API
 url: https://github.com/InstaZDLL/waveflow-home-assistant
@@ -21,9 +21,22 @@ ports:
   4533/tcp: 4533
 ports_description:
   4533/tcp: Web player and Subsonic apps
-webui: http://[HOST]:[PORT:4533]
+# No `webui`: with ingress on, Home Assistant's "Open web UI" opens the panel,
+# and the linter refuses both. The player's own tab is http://<host>:4533.
 # No `watchdog`: the image's own HEALTHCHECK asks /ready, which the
 # Supervisor reads in its place.
+
+# The web player in Home Assistant's sidebar, through its ingress (server
+# 2.4.0, RFC-030). The server serves it on a listener of its own, on 8099 (ingress's default port), that
+# only the Supervisor may reach and that reads the path Home Assistant serves
+# it under; port 4533 above is unchanged and never reads it. Uploads are
+# streamed through rather than held in the Supervisor's memory.
+ingress: true
+ingress_stream: true
+panel_icon: mdi:music
+panel_title: WaveFlow
+environment:
+  WAVEFLOW_INGRESS_BIND: "0.0.0.0:8099"
 
 # Music is read from Home Assistant's media and share folders, never written.
 # /data is the app's own folder: the database, its key, artwork, podcasts.
@@ -47,3 +60,23 @@ schema:
   WAVEFLOW_METADATA_THEAUDIODB_KEY: password?
   WAVEFLOW_LYRICS_PROVIDERS: str?
   WAVEFLOW_PODCASTS: list(on|off)?
+  WAVEFLOW_MUSIC_DIR: str?
+  WAVEFLOW_SCROBBLE_MALOJA_URL: url?
+  WAVEFLOW_SCROBBLE_LASTFM_API_KEY: password?
+  WAVEFLOW_SCROBBLE_LASTFM_SECRET: password?
+  WAVEFLOW_TRUSTED_PROXIES: str?
+  # Signing in through an OpenID Connect provider (server 2.4.0, RFC-031), on
+  # the player's own address only: the panel cannot receive the provider's
+  # redirect. WAVEFLOW_OIDC_ONLY is left out on purpose, since in that mode
+  # the panel could sign nobody in.
+  WAVEFLOW_OIDC_ISSUER: url?
+  WAVEFLOW_OIDC_CLIENT_ID: str?
+  WAVEFLOW_OIDC_CLIENT_SECRET: password?
+  WAVEFLOW_OIDC_NAME: str?
+  WAVEFLOW_OIDC_TOKEN_AUTH_METHOD: list(client_secret_basic|client_secret_post)?
+  WAVEFLOW_OIDC_SCOPES: str?
+  WAVEFLOW_OIDC_USERNAME_CLAIM: str?
+  WAVEFLOW_OIDC_GROUPS_CLAIM: str?
+  WAVEFLOW_OIDC_ALLOWED_GROUPS: str?
+  WAVEFLOW_OIDC_ADMIN_GROUP: str?
+  WAVEFLOW_OIDC_AUTO_CREATE: list(on|off)?

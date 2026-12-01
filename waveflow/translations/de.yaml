@@ -1,0 +1,124 @@
+configuration:
+  WAVEFLOW_SETUP_TOKEN:
+    name: Einrichtungstoken
+    description: >-
+      Das Einmal-Token, nach dem der Einrichtungsbildschirm fragt, solange
+      noch kein Konto existiert, mindestens 16 Zeichen. Wähle es hier und lege
+      dann den Administrator im Webplayer an. Wird ignoriert, sobald ein
+      Konto existiert.
+  WAVEFLOW_PUBLIC_URL:
+    name: Öffentliche URL
+    description: >-
+      Die Adresse, unter der der Server erreicht wird, etwa
+      https://musik.example.com hinter einem Reverse Proxy. Im eigenen
+      Netzwerk leer lassen.
+  WAVEFLOW_UPDATE_CHECK:
+    name: Update-Prüfung
+    description: >-
+      Ob der Server bei download.waveflow.app nach neuen Versionen fragen
+      darf. „ask“ überlässt die Entscheidung dem ersten Administrator. Home
+      Assistant meldet neue Versionen der App in jedem Fall selbst.
+  WAVEFLOW_METADATA_PROVIDERS:
+    name: Metadatenquellen
+    description: >-
+      Kommagetrennt, aus lastfm, deezer und theaudiodb: Biografien, Porträts
+      und Banner der Künstler. Leer bedeutet aus.
+  WAVEFLOW_METADATA_LASTFM_KEY:
+    name: Last.fm-API-Schlüssel
+    description: Dein eigener Last.fm-Anwendungsschlüssel, nötig für lastfm.
+  WAVEFLOW_METADATA_THEAUDIODB_KEY:
+    name: TheAudioDB-API-Schlüssel
+    description: Dein eigener TheAudioDB-Schlüssel, nötig für theaudiodb.
+  WAVEFLOW_LYRICS_PROVIDERS:
+    name: Songtextquellen
+    description: >-
+      „lrclib“ holt Songtexte für Dateien, die keine enthalten. Leer bedeutet
+      aus.
+  WAVEFLOW_PODCASTS:
+    name: Podcasts
+    description: Schaltet Podcasts ein.
+  WAVEFLOW_MUSIC_DIR:
+    name: Musikordner
+    description: >-
+      Der Ordner, aus dem die erste Bibliothek entsteht, zum Beispiel
+      /media/Music: Der Einrichtungsbildschirm registriert ihn und startet
+      seinen Scan. Wird nur einmal gelesen, bei der Einrichtung.
+  WAVEFLOW_SCROBBLE_MALOJA_URL:
+    name: Maloja-Adresse
+    description: >-
+      Deine Maloja-Instanz, um dorthin zu scrobbeln. Jedes Konto fügt dann im
+      Webplayer seinen eigenen Maloja-Schlüssel ein.
+  WAVEFLOW_SCROBBLE_LASTFM_API_KEY:
+    name: Last.fm-API-Schlüssel (Scrobbling)
+    description: >-
+      Der API-Schlüssel einer eigenen Last.fm-Anwendung, zum Scrobbeln.
+      Braucht das Shared Secret unten und eine öffentliche URL mit https; der
+      Metadaten-Schlüssel ersetzt ihn nicht.
+  WAVEFLOW_SCROBBLE_LASTFM_SECRET:
+    name: Last.fm-Secret (Scrobbling)
+    description: Das Shared Secret derselben Last.fm-Anwendung.
+  WAVEFLOW_TRUSTED_PROXIES:
+    name: Vertrauenswürdige Proxys
+    description: >-
+      Der Reverse Proxy vor Home Assistant oder vor dem Server, als Adresse
+      oder Bereich wie 10.0.0.2, damit jeder Browser dahinter seine eigenen
+      Anmeldeversuche hat. Ohne Proxy leer lassen.
+  WAVEFLOW_OIDC_ISSUER:
+    name: OIDC-Issuer
+    description: >-
+      Der Issuer deines OpenID-Connect-Anbieters, genau so, wie er ihn
+      veröffentlicht, etwa https://auth.example.com/application/o/waveflow/.
+      Schaltet die Anmeldung über den Anbieter ein. Braucht eine öffentliche
+      URL mit https, sonst startet der Server nicht; registriere beim Anbieter
+      diese URL gefolgt von /login/oidc als Weiterleitungsadresse.
+      Funktioniert über die eigene Adresse des Players, nicht im Panel der
+      Seitenleiste.
+  WAVEFLOW_OIDC_CLIENT_ID:
+    name: OIDC-Client-ID
+    description: Die Client-ID, die der Anbieter WaveFlow gegeben hat.
+  WAVEFLOW_OIDC_CLIENT_SECRET:
+    name: OIDC-Client-Secret
+    description: Das Secret dieses Clients.
+  WAVEFLOW_OIDC_NAME:
+    name: Name der OIDC-Schaltfläche
+    description: >-
+      Der Name des Anbieters auf der Anmeldeschaltfläche, etwa Authentik.
+  WAVEFLOW_OIDC_TOKEN_AUTH_METHOD:
+    name: OIDC-Client-Authentifizierung
+    description: >-
+      Wie der Server das Client-Secret vorlegt, so wie beim Anbieter
+      registriert. Standard ist client_secret_basic.
+  WAVEFLOW_OIDC_SCOPES:
+    name: OIDC-Scopes
+    description: >-
+      Durch Leerzeichen oder Kommas getrennt. Standard ist „openid profile“;
+      füge email oder groups hinzu, wenn dein Anbieter diese Claims nur auf
+      Anfrage sendet.
+  WAVEFLOW_OIDC_USERNAME_CLAIM:
+    name: OIDC-Claim für den Benutzernamen
+    description: >-
+      Der Claim, aus dem ein neues Konto seinen Benutzernamen übernimmt.
+      Standard ist preferred_username.
+  WAVEFLOW_OIDC_GROUPS_CLAIM:
+    name: OIDC-Claim für Gruppen
+    description: >-
+      Der Claim, der die Gruppen einer Person auflistet. Standard ist groups.
+  WAVEFLOW_OIDC_ALLOWED_GROUPS:
+    name: Erlaubte OIDC-Gruppen
+    description: >-
+      Kommagetrennt. Wenn gesetzt, wird abgewiesen, wer in keiner dieser
+      Gruppen ist, bei jeder Anmeldung über den Anbieter.
+  WAVEFLOW_OIDC_ADMIN_GROUP:
+    name: OIDC-Administratorgruppe
+    description: >-
+      Wenn gesetzt, ist ein verknüpftes Konto genau dann Administrator, wenn
+      es zu dieser Gruppe gehört, geprüft bei jeder Anmeldung über den
+      Anbieter. Der letzte Administrator wird nie herabgestuft.
+  WAVEFLOW_OIDC_AUTO_CREATE:
+    name: OIDC-Kontoerstellung
+    description: >-
+      Ob die erste Anmeldung über den Anbieter ein Konto anlegt. Standard ist
+      „on“; „off“ lässt nur Identitäten zu, die bereits mit einem Konto
+      verknüpft sind.
+network:
+  4533/tcp: Webplayer und Subsonic-Apps
