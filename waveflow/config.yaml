@@ -21,17 +21,17 @@ ports:
   4533/tcp: 4533
 ports_description:
   4533/tcp: Web player and Subsonic apps
-webui: http://[HOST]:[PORT:4533]
+# No `webui`: with ingress on, Home Assistant's "Open web UI" opens the panel,
+# and the linter refuses both. The player's own tab is http://<host>:4533.
 # No `watchdog`: the image's own HEALTHCHECK asks /ready, which the
 # Supervisor reads in its place.
 
 # The web player in Home Assistant's sidebar, through its ingress (server
-# 2.4.0, RFC-030). The server serves it on a listener of its own, on 8099, that
+# 2.4.0, RFC-030). The server serves it on a listener of its own, on 8099 (ingress's default port), that
 # only the Supervisor may reach and that reads the path Home Assistant serves
 # it under; port 4533 above is unchanged and never reads it. Uploads are
 # streamed through rather than held in the Supervisor's memory.
 ingress: true
-ingress_port: 8099
 ingress_stream: true
 panel_icon: mdi:music
 panel_title: WaveFlow

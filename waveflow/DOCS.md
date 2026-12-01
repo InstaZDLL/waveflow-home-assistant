@@ -5,7 +5,7 @@ A self-hosted music server with a web player built in, and the OpenSubsonic API 
 ## First start
 
 1. In the app's **Configuration** tab, set **Setup token** to a value of your own, at least 16 characters, and **Music folder** to the folder where your music is, for example `/media/Music`. Save.
-2. Start the app, then open **WaveFlow** in Home Assistant's sidebar, or **Open web UI** for its own tab. The setup screen asks for that token, creates the administrator account, and registers the music folder as its first library, whose scan starts on its own.
+2. Start the app, then open **WaveFlow** in Home Assistant's sidebar, or `http://<your Home Assistant address>:4533` for a tab of its own. The setup screen asks for that token, creates the administrator account, and registers the music folder as its first library, whose scan starts on its own.
 3. Without a music folder, add a library afterwards under **Settings → Administration → Libraries** in the web player.
 
 The token is only used while no account exists. You can clear it afterwards.
@@ -18,9 +18,10 @@ Everything the server keeps (the database, its key, artwork, podcast episodes) l
 
 ## In Home Assistant's sidebar
 
-The web player also opens as **WaveFlow** in Home Assistant's sidebar, through Home Assistant's own address, so it needs no port of its own from outside. You still sign in with your WaveFlow account. Three things are not offered there, and the player says so:
+The web player also opens as **WaveFlow** in Home Assistant's sidebar, through Home Assistant's own address, so it needs no port of its own from outside. You still sign in with your WaveFlow account. Four things are not offered there, and the player says so:
 
 - **Offline listening**, which needs the player's own address.
+- **Signing in through an identity provider** (OpenID Connect): sign in from the server's own tab.
 - **Linking Last.fm**, which comes back to the server's **Public URL**: link it from the server's own tab. ListenBrainz and Maloja link in the panel.
 - **Making a share without a Public URL**: a share link is built from it, and without one it would point inside Home Assistant.
 
