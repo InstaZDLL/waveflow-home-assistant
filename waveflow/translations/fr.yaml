@@ -64,6 +64,12 @@ configuration:
       forme d'adresse ou de bloc comme 10.0.0.2, pour que chaque navigateur
       derrière lui ait ses propres tentatives de connexion. Vide s'il n'y en
       a pas.
+  WAVEFLOW_SUBSONIC_ENABLED:
+    name: API Subsonic
+    description: >-
+      « off » cesse de servir l'API Subsonic : aucune app Subsonic ne peut se
+      connecter, et aucun mot de passe Subsonic ne peut être défini. « on »
+      par défaut.
   WAVEFLOW_OIDC_ISSUER:
     name: Émetteur OIDC
     description: >-
@@ -121,5 +127,15 @@ configuration:
     description: >-
       Si une première connexion par le fournisseur crée un compte. « on » par
       défaut ; « off » n'admet que les identités déjà liées à un compte.
+  WAVEFLOW_OIDC_END_SESSION:
+    name: Déconnexion OIDC chez le fournisseur
+    description: >-
+      « on » : se déconnecter du lecteur après une connexion par le
+      fournisseur déconnecte aussi du fournisseur, ce qui peut déconnecter la
+      personne d'autres applications qui le partagent. Enregistrez chez le
+      fournisseur l'URL publique suivie de /login comme adresse de redirection
+      après déconnexion. Il faut un fournisseur qui le prend en charge :
+      sinon, ou s'il est injoignable, seul le lecteur est déconnecté et la
+      session du fournisseur peut rester ouverte. « off » par défaut.
 network:
   4533/tcp: Lecteur web et apps Subsonic

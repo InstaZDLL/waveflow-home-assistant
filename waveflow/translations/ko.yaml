@@ -54,6 +54,10 @@ configuration:
     description: >-
       Home Assistant나 서버 앞에 있는 리버스 프록시의 주소 또는 대역(예: 10.0.0.2)입니다. 그 뒤의 각
       브라우저가 로그인 시도 횟수를 따로 갖게 됩니다. 프록시가 없으면 비워 두세요.
+  WAVEFLOW_SUBSONIC_ENABLED:
+    name: Subsonic API
+    description: >-
+      "off"이면 Subsonic API를 제공하지 않습니다. Subsonic 앱은 연결할 수 없고 Subsonic 비밀번호도 설정할 수 없습니다. 기본값은 "on"입니다.
   WAVEFLOW_OIDC_ISSUER:
     name: OIDC 발급자 (issuer)
     description: >-
@@ -102,5 +106,9 @@ configuration:
     description: >-
       제공자를 통한 첫 로그인 때 계정을 만들지 정합니다. 기본값은 "on"이며, "off"이면 이미 계정에 연결된 ID만
       들어올 수 있습니다.
+  WAVEFLOW_OIDC_END_SESSION:
+    name: 제공자에서 OIDC 로그아웃
+    description: >-
+      "on"이면 제공자를 통해 로그인한 뒤 플레이어에서 로그아웃할 때 제공자에서도 로그아웃합니다. 그 제공자를 공유하는 다른 애플리케이션에서도 로그아웃될 수 있습니다. 공개 URL 뒤에 /login을 붙인 주소를 로그아웃 후 리디렉션 주소로 제공자에 등록하세요. 제공자가 이를 지원해야 합니다. 지원하지 않거나 연결할 수 없으면 플레이어에서만 로그아웃되고 제공자의 세션은 남아 있을 수 있습니다. 기본값은 "off"입니다.
 network:
   4533/tcp: 웹 플레이어와 Subsonic 앱

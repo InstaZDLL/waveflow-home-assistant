@@ -63,6 +63,12 @@ configuration:
       Der Reverse Proxy vor Home Assistant oder vor dem Server, als Adresse
       oder Bereich wie 10.0.0.2, damit jeder Browser dahinter seine eigenen
       Anmeldeversuche hat. Ohne Proxy leer lassen.
+  WAVEFLOW_SUBSONIC_ENABLED:
+    name: Subsonic-API
+    description: >-
+      „off“ stellt die Subsonic-API ab: Keine Subsonic-App kann sich
+      verbinden, und kein Subsonic-Passwort kann gesetzt werden. Standard ist
+      „on“.
   WAVEFLOW_OIDC_ISSUER:
     name: OIDC-Issuer
     description: >-
@@ -120,5 +126,15 @@ configuration:
       Ob die erste Anmeldung über den Anbieter ein Konto anlegt. Standard ist
       „on“; „off“ lässt nur Identitäten zu, die bereits mit einem Konto
       verknüpft sind.
+  WAVEFLOW_OIDC_END_SESSION:
+    name: OIDC-Abmeldung beim Anbieter
+    description: >-
+      „on“: Wer sich nach einer Anmeldung über den Anbieter vom Player
+      abmeldet, wird auch beim Anbieter abgemeldet, was die Person auch von
+      anderen Anwendungen abmelden kann, die ihn teilen. Die öffentliche URL
+      gefolgt von /login beim Anbieter als Weiterleitungsadresse nach der
+      Abmeldung eintragen. Der Anbieter muss das unterstützen: Andernfalls,
+      oder wenn er nicht erreichbar ist, wird nur der Player abgemeldet, und
+      die Sitzung beim Anbieter kann bestehen bleiben. Standard ist „off“.
 network:
   4533/tcp: Webplayer und Subsonic-Apps
