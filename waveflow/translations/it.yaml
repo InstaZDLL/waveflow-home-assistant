@@ -133,6 +133,8 @@ configuration:
       anche dal provider, il che può disconnettere la persona da altre
       applicazioni che lo condividono. Registrare presso il provider l'URL
       pubblico seguito da /login come indirizzo di reindirizzamento dopo la
-      disconnessione. «off» per impostazione predefinita.
+      disconnessione. Il provider deve supportarlo: altrimenti, o se non è
+      raggiungibile, si esce solo dal player e la sessione del provider può
+      restare aperta. «off» per impostazione predefinita.
 network:
   4533/tcp: Player web e app Subsonic

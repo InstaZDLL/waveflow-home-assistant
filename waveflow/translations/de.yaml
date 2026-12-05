@@ -133,6 +133,8 @@ configuration:
       abmeldet, wird auch beim Anbieter abgemeldet, was die Person auch von
       anderen Anwendungen abmelden kann, die ihn teilen. Die öffentliche URL
       gefolgt von /login beim Anbieter als Weiterleitungsadresse nach der
-      Abmeldung eintragen. Standard ist „off“.
+      Abmeldung eintragen. Der Anbieter muss das unterstützen: Andernfalls,
+      oder wenn er nicht erreichbar ist, wird nur der Player abgemeldet, und
+      die Sitzung beim Anbieter kann bestehen bleiben. Standard ist „off“.
 network:
   4533/tcp: Webplayer und Subsonic-Apps

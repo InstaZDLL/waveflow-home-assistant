@@ -136,6 +136,8 @@ configuration:
       proveedor también la cierra en el proveedor, lo que puede cerrarla en
       otras aplicaciones que lo compartan. Registre en el proveedor la URL
       pública seguida de /login como dirección de redirección tras el cierre
-      de sesión. «off» por defecto.
+      de sesión. El proveedor debe admitirlo: si no lo admite o no se puede
+      contactar, solo se cierra la sesión del reproductor y la del proveedor
+      puede seguir abierta. «off» por defecto.
 network:
   4533/tcp: Reproductor web y apps Subsonic

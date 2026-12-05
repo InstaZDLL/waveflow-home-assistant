@@ -134,6 +134,8 @@ configuration:
       fournisseur déconnecte aussi du fournisseur, ce qui peut déconnecter la
       personne d'autres applications qui le partagent. Enregistrez chez le
       fournisseur l'URL publique suivie de /login comme adresse de redirection
-      après déconnexion. « off » par défaut.
+      après déconnexion. Il faut un fournisseur qui le prend en charge :
+      sinon, ou s'il est injoignable, seul le lecteur est déconnecté et la
+      session du fournisseur peut rester ouverte. « off » par défaut.
 network:
   4533/tcp: Lecteur web et apps Subsonic
