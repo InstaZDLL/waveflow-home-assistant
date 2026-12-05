@@ -3,6 +3,22 @@
 The app runs the WaveFlow Server image of the same version. What changed in
 the server is in its [release notes](https://github.com/InstaZDLL/waveflow-server/releases).
 
+## 2.5.0
+
+- WaveFlow Server
+  [2.5.0](https://github.com/InstaZDLL/waveflow-server/releases/tag/v2.5.0):
+  scans no longer hold a core at 100% when a library's root holds the
+  server's own data folder, and the database gains one table, so going back
+  to 2.4.0 takes a restore of the copy the server makes before migrating.
+- **Signing out of the provider too:** the new **OIDC sign-out at the
+  provider** option ends the provider's session when someone signs out of
+  the player after signing in through it. It is off by default, since it may
+  also sign that person out of other applications that share the provider.
+  The server's automatic sign-in is left out, as it only works in the
+  provider-only mode this app does not offer.
+- **Turning the Subsonic API off:** the new **Subsonic API** option, `on` by
+  default, stops serving it when set to `off`.
+
 ## 2.4.0
 
 - WaveFlow Server

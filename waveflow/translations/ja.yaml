@@ -51,6 +51,10 @@ configuration:
     name: 信頼するプロキシ
     description: >-
       Home Assistant またはサーバーの前に置いたリバースプロキシのアドレスまたはアドレス範囲（例: 10.0.0.2）。その背後にある各ブラウザーにサインイン試行回数が個別に割り当てられます。プロキシがなければ空欄のままにします。
+  WAVEFLOW_SUBSONIC_ENABLED:
+    name: Subsonic API
+    description: >-
+      「off」にすると Subsonic API の提供を停止します。Subsonic アプリは接続できず、Subsonic パスワードも設定できません。既定値は「on」です。
   WAVEFLOW_OIDC_ISSUER:
     name: OIDC 発行者 (issuer)
     description: >-
@@ -96,5 +100,9 @@ configuration:
     description: >-
       プロバイダー経由の初回サインインでアカウントを作成するかどうか。既定値は「on」です。「off」にすると、既にアカウントにリンクされた ID
       だけが入れます。
+  WAVEFLOW_OIDC_END_SESSION:
+    name: プロバイダーでの OIDC サインアウト
+    description: >-
+      「on」にすると、プロバイダー経由でサインインした後にプレーヤーからサインアウトすると、プロバイダーからもサインアウトします。そのプロバイダーを共有する他のアプリケーションからもサインアウトされる場合があります。公開 URL の後に /login を付けたアドレスを、サインアウト後のリダイレクト先としてプロバイダーに登録してください。既定値は「off」です。
 network:
   4533/tcp: Web プレーヤーと Subsonic アプリ

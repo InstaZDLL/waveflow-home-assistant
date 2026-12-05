@@ -8,7 +8,7 @@
 # The image starts as root, hands /data (this app's private folder) to its
 # account, uid 4533, and runs the server as that account (server 2.2.2, #445).
 name: WaveFlow Server
-version: "2.4.0"
+version: "2.5.0"
 slug: waveflow
 description: Self-hosted music server with a web player and the OpenSubsonic API
 url: https://github.com/InstaZDLL/waveflow-home-assistant
@@ -65,10 +65,13 @@ schema:
   WAVEFLOW_SCROBBLE_LASTFM_API_KEY: password?
   WAVEFLOW_SCROBBLE_LASTFM_SECRET: password?
   WAVEFLOW_TRUSTED_PROXIES: str?
+  # Off, the Subsonic API at /rest is not served at all.
+  WAVEFLOW_SUBSONIC_ENABLED: list(on|off)?
   # Signing in through an OpenID Connect provider (server 2.4.0, RFC-031), on
   # the player's own address only: the panel cannot receive the provider's
   # redirect. WAVEFLOW_OIDC_ONLY is left out on purpose, since in that mode
-  # the panel could sign nobody in.
+  # the panel could sign nobody in, and WAVEFLOW_OIDC_AUTOSTART with it: the
+  # server ignores it while passwords are on.
   WAVEFLOW_OIDC_ISSUER: url?
   WAVEFLOW_OIDC_CLIENT_ID: str?
   WAVEFLOW_OIDC_CLIENT_SECRET: password?
@@ -80,3 +83,5 @@ schema:
   WAVEFLOW_OIDC_ALLOWED_GROUPS: str?
   WAVEFLOW_OIDC_ADMIN_GROUP: str?
   WAVEFLOW_OIDC_AUTO_CREATE: list(on|off)?
+  # Signing out of the player signs out of the provider too (server 2.5.0).
+  WAVEFLOW_OIDC_END_SESSION: list(on|off)?

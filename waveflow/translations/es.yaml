@@ -64,6 +64,12 @@ configuration:
       dirección o bloque, por ejemplo 10.0.0.2, para que cada navegador
       detrás de él tenga sus propios intentos de inicio de sesión. Déjalo
       vacío si no hay ninguno.
+  WAVEFLOW_SUBSONIC_ENABLED:
+    name: API de Subsonic
+    description: >-
+      «off» deja de servir la API de Subsonic: ninguna app de Subsonic puede
+      conectarse y no se puede definir ninguna contraseña de Subsonic. «on»
+      por defecto.
   WAVEFLOW_OIDC_ISSUER:
     name: Emisor OIDC
     description: >-
@@ -123,5 +129,13 @@ configuration:
       Si un primer inicio de sesión mediante el proveedor crea una cuenta.
       «on» por defecto; «off» solo admite identidades ya vinculadas a una
       cuenta.
+  WAVEFLOW_OIDC_END_SESSION:
+    name: Cierre de sesión OIDC en el proveedor
+    description: >-
+      «on»: cerrar sesión en el reproductor tras iniciarla mediante el
+      proveedor también la cierra en el proveedor, lo que puede cerrarla en
+      otras aplicaciones que lo compartan. Registre en el proveedor la URL
+      pública seguida de /login como dirección de redirección tras el cierre
+      de sesión. «off» por defecto.
 network:
   4533/tcp: Reproductor web y apps Subsonic

@@ -49,6 +49,10 @@ configuration:
     description: >-
       位于 Home Assistant 或服务器前面的反向代理，填写地址或网段，例如
       10.0.0.2，使其后的每个浏览器拥有各自的登录尝试次数。没有代理时请留空。
+  WAVEFLOW_SUBSONIC_ENABLED:
+    name: Subsonic API
+    description: >-
+      设为“off”时不再提供 Subsonic API：任何 Subsonic 应用都无法连接，也无法设置 Subsonic 密码。默认为“on”。
   WAVEFLOW_OIDC_ISSUER:
     name: OIDC 签发者（issuer）
     description: >-
@@ -90,5 +94,9 @@ configuration:
     name: OIDC 账户创建
     description: >-
       首次通过提供方登录时是否创建账户。默认为“on”；设为“off”时只允许已关联到账户的身份登录。
+  WAVEFLOW_OIDC_END_SESSION:
+    name: 在提供方处退出 OIDC
+    description: >-
+      设为“on”时，通过提供方登录后在播放器中退出，也会在提供方处退出，这可能同时让该用户退出共享此提供方的其他应用。请在提供方处将公开 URL 加上 /login 登记为退出后的重定向地址。默认为“off”。
 network:
   4533/tcp: 网页播放器和 Subsonic 应用
