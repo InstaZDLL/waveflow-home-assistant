@@ -3,6 +3,16 @@
 The app runs the WaveFlow Server image of the same version. What changed in
 the server is in its [release notes](https://github.com/InstaZDLL/waveflow-server/releases).
 
+## 2.5.1
+
+- WaveFlow Server
+  [2.5.1](https://github.com/InstaZDLL/waveflow-server/releases/tag/v2.5.1),
+  a security release: it updates the library the server reads JSON with, for
+  a flaw that lets a crafted JSON document overflow the stack and end the
+  process (RUSTSEC-2026-0650). The server's smart playlist routes read such
+  a document before they look at the session, so update as soon as you can.
+  Nothing else changes: no option is new, and the database is 2.5.0's.
+
 ## 2.5.0
 
 - WaveFlow Server
