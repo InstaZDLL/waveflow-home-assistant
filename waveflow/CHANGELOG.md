@@ -3,6 +3,30 @@
 The app runs the WaveFlow Server image of the same version. What changed in
 the server is in its [release notes](https://github.com/InstaZDLL/waveflow-server/releases).
 
+## 2.6.0
+
+- WaveFlow Server
+  [2.6.0](https://github.com/InstaZDLL/waveflow-server/releases/tag/v2.6.0).
+  Its [notes](https://github.com/InstaZDLL/waveflow-server/releases/tag/v2.6.0)
+  say everything that changes; **take a backup of the app first**. The
+  database is migrated, so going back to 2.5.1 takes that backup, or a
+  restore of the copy the server makes before migrating.
+- **Two things change on their own.** The next scan files the tracks of *To
+  sort* into folders that mirror the disk, with no file touched, until the
+  library's setting is turned off under Settings > Administration. And a
+  track a library holds twice is listed once, so album counts drop by the
+  duplicates.
+- **If podcasts are on, read this:** the podcasts page gains a directory, for
+  which the server contacts `itunes.apple.com` and `mzstatic.com`, and every
+  account may now subscribe to a show found there and have its episodes
+  downloaded. The new **Podcast share per account** option bounds what each
+  account may fill, 2 GiB by default; `0` keeps downloads to administrators.
+- **New options, both off by default:** **Radio directory** finds stations on
+  radio-browser.info, and **MusicBrainz** proposes genres, credits and
+  covers for the libraries their owners enrol.
+- The server's external workers are left out: they deliver files into a
+  library's folder, and the app sees `media` and `share` read-only.
+
 ## 2.5.1
 
 - WaveFlow Server

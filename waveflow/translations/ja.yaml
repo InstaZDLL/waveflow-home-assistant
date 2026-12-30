@@ -31,6 +31,18 @@ configuration:
   WAVEFLOW_PODCASTS:
     name: ポッドキャスト
     description: ポッドキャストを有効にします。
+  WAVEFLOW_PODCAST_ACCOUNT_QUOTA_BYTES:
+    name: アカウントごとのポッドキャスト容量
+    description: >-
+      管理者以外のアカウントが要求したポッドキャストが使えるディスク容量（バイト単位）です。既定は 2147483648（2 GiB）です。0 にすると、ダウンロードは管理者だけが行えます。
+  WAVEFLOW_RADIO_DIRECTORY:
+    name: ラジオ局の検索
+    description: >-
+      「on」にすると、ラジオのページで radio-browser.info の放送局をジャンルや国から探せます。既定は「off」です。
+  WAVEFLOW_MUSICBRAINZ:
+    name: MusicBrainz
+    description: >-
+      「on」にすると、所有者が登録したライブラリを MusicBrainz と照合できます。その際、アルバム名とアーティスト名が MusicBrainz に送信されます。音声ファイルは変更されません。既定は「off」です。
   WAVEFLOW_MUSIC_DIR:
     name: 音楽フォルダー
     description: >-

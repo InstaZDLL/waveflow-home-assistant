@@ -29,6 +29,18 @@ configuration:
   WAVEFLOW_PODCASTS:
     name: 播客
     description: 开启播客。
+  WAVEFLOW_PODCAST_ACCOUNT_QUOTA_BYTES:
+    name: 每个账户的播客容量
+    description: >-
+      非管理员账户请求的播客可占用的磁盘空间，以字节为单位。默认为 2147483648（2 GiB）；设为 0 则只有管理员可以下载。
+  WAVEFLOW_RADIO_DIRECTORY:
+    name: 电台目录
+    description: >-
+      “on”让电台页面可以按流派或国家在 radio-browser.info 上查找电台。默认为“off”。
+  WAVEFLOW_MUSICBRAINZ:
+    name: MusicBrainz
+    description: >-
+      “on”允许将所有者登记的音乐库与 MusicBrainz 进行比对，届时其专辑标题和艺人名称会发送给 MusicBrainz。不会修改任何音频文件。默认为“off”。
   WAVEFLOW_MUSIC_DIR:
     name: 音乐文件夹
     description: >-
