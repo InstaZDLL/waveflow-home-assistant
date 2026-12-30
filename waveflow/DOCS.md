@@ -48,7 +48,10 @@ Every option is optional. Each one is passed to the server as the environment va
 | `WAVEFLOW_METADATA_LASTFM_KEY` | Your Last.fm key, for `lastfm` |
 | `WAVEFLOW_METADATA_THEAUDIODB_KEY` | Your TheAudioDB key, for `theaudiodb` |
 | `WAVEFLOW_LYRICS_PROVIDERS` | `lrclib` fetches lyrics for files that have none |
-| `WAVEFLOW_PODCASTS` | `on` turns podcasts on |
+| `WAVEFLOW_PODCASTS` | `on` turns podcasts on, with a directory to find them in: any account may subscribe to a show found there and have its episodes downloaded |
+| `WAVEFLOW_PODCAST_ACCOUNT_QUOTA_BYTES` | How much disk, in bytes, each account that is not an administrator may fill with podcasts, 2 GiB by default; `0` leaves downloads to administrators |
+| `WAVEFLOW_RADIO_DIRECTORY` | `on` finds radio stations on radio-browser.info |
+| `WAVEFLOW_MUSICBRAINZ` | `on` lets a library its owner enrols be compared with MusicBrainz, which receives its album titles and artist names |
 | `WAVEFLOW_MUSIC_DIR` | The folder the setup screen makes the first library of, such as `/media/Music` |
 | `WAVEFLOW_SCROBBLE_MALOJA_URL` | Your Maloja instance, to scrobble to it |
 | `WAVEFLOW_SCROBBLE_LASTFM_API_KEY` | A Last.fm application of your own, to scrobble to Last.fm (with an `https` Public URL) |
@@ -72,6 +75,10 @@ With the three `WAVEFLOW_OIDC_*` options above set, the player offers **Sign in 
 With `WAVEFLOW_OIDC_END_SESSION` on, signing out of the player after a sign-in through the provider goes on to the provider, which ends its own session and sends the browser back to the player. Register the **Public URL** followed by `/login` at the provider as a post-logout redirect address, or the provider stops on its own page. It needs a provider that supports it, by naming an `end_session_endpoint` in its discovery document: when the provider does not, or cannot be reached, only the player signs out, and the provider's session may stay open. Ending the provider's session may also sign the person out of other applications that share it, which is why the option is off by default. Sessions opened with a password, the panel's included, sign out of the player only. The [operations guide](https://github.com/InstaZDLL/waveflow-server/blob/main/docs/guides/operations.md#signing-out-of-the-provider-too) has the details.
 
 The server's provider-only mode, `WAVEFLOW_OIDC_ONLY`, is deliberately not offered here: in that mode no password signs anyone in, and the panel, which cannot use the provider either, would let nobody in. Its automatic sign-in, `WAVEFLOW_OIDC_AUTOSTART`, is left out with it, since the server ignores it while passwords are on.
+
+### External workers
+
+The server's `WAVEFLOW_WORKERS` is not offered here either. A worker delivers files into a library's own folder, and this app reads Home Assistant's `media` and `share` folders without being able to write to them.
 
 ## Known limits
 

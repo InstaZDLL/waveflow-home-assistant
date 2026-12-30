@@ -29,6 +29,18 @@ configuration:
   WAVEFLOW_PODCASTS:
     name: Podcast
     description: 開啟 Podcast。
+  WAVEFLOW_PODCAST_ACCOUNT_QUOTA_BYTES:
+    name: 每個帳號的 Podcast 容量
+    description: >-
+      非管理員帳號要求的 Podcast 可使用的磁碟空間，以位元組為單位。預設為 2147483648（2 GiB）；設為 0 則只有管理員可以下載。
+  WAVEFLOW_RADIO_DIRECTORY:
+    name: 電台目錄
+    description: >-
+      「on」讓電台頁面可以依曲風或國家在 radio-browser.info 上尋找電台。預設為「off」。
+  WAVEFLOW_MUSICBRAINZ:
+    name: MusicBrainz
+    description: >-
+      「on」允許將擁有者登記的音樂庫與 MusicBrainz 進行比對，屆時其專輯名稱和藝人名稱會傳送給 MusicBrainz。不會修改任何音訊檔案。預設為「off」。
   WAVEFLOW_MUSIC_DIR:
     name: 音樂資料夾
     description: >-

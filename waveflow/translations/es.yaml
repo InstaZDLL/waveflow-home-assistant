@@ -37,6 +37,25 @@ configuration:
   WAVEFLOW_PODCASTS:
     name: Pódcasts
     description: Activa los pódcasts.
+  WAVEFLOW_PODCAST_ACCOUNT_QUOTA_BYTES:
+    name: Cuota de pódcasts por cuenta
+    description: >-
+      El espacio en disco, en bytes, que pueden ocupar los pódcasts que pide
+      una cuenta que no es de administrador. 2147483648 (2 GiB) de forma
+      predeterminada; 0 reserva las descargas a los administradores.
+  WAVEFLOW_RADIO_DIRECTORY:
+    name: Directorio de radios
+    description: >-
+      «on» permite que la página Radio encuentre emisoras en
+      radio-browser.info, por género o por país. «off» de forma
+      predeterminada.
+  WAVEFLOW_MUSICBRAINZ:
+    name: MusicBrainz
+    description: >-
+      «on» permite comparar con MusicBrainz una biblioteca que su
+      propietario inscriba; MusicBrainz recibe entonces sus títulos de
+      álbumes y nombres de artistas. No se modifica ningún archivo de audio.
+      «off» de forma predeterminada.
   WAVEFLOW_MUSIC_DIR:
     name: Carpeta de música
     description: >-

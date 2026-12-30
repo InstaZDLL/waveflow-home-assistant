@@ -37,6 +37,24 @@ configuration:
   WAVEFLOW_PODCASTS:
     name: Podcasts
     description: Active les podcasts.
+  WAVEFLOW_PODCAST_ACCOUNT_QUOTA_BYTES:
+    name: Part de podcasts par compte
+    description: >-
+      L'espace disque, en octets, que peuvent prendre les podcasts demandés
+      par un compte qui n'est pas administrateur. 2147483648 (2 Gio) par
+      défaut ; 0 réserve les téléchargements aux administrateurs.
+  WAVEFLOW_RADIO_DIRECTORY:
+    name: Annuaire de radios
+    description: >-
+      « on » permet à la page Radio de trouver des stations sur
+      radio-browser.info, par genre ou par pays. « off » par défaut.
+  WAVEFLOW_MUSICBRAINZ:
+    name: MusicBrainz
+    description: >-
+      « on » permet de comparer à MusicBrainz une bibliothèque que son
+      propriétaire y inscrit ; MusicBrainz reçoit alors ses titres d'albums
+      et ses noms d'artistes. Aucun fichier audio n'est modifié. « off » par
+      défaut.
   WAVEFLOW_MUSIC_DIR:
     name: Dossier de musique
     description: >-
